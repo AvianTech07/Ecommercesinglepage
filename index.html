@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteStore - Luxury E-commerce Experience</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gold-gradient: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+            --neon-gradient: linear-gradient(135deg, #00f5ff 0%, #ff00ff 100%);
+            --dark-bg: #000000;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --neon-blue: #00f5ff;
+            --neon-pink: #ff00ff;
+        }
+        
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, #1a1a1a 0%, #000000 100%);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 6px;
+            border: 2px solid #000000;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-gradient);
+        }
+        
+        /* Page Container */
+        .page {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.98);
+            padding: 0.5rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .navbar-brand {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: 2.2rem;
+            background: var(--neon-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 600;
+            margin: 0 1.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .navbar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -8px;
+            left: 50%;
+            background: var(--neon-gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .navbar-nav .nav-link:hover::before {
+            width: 100%;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--neon-blue) !important;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .cart-btn {
+            background: var(--glass-bg);
+            border: 2px solid var(--neon-blue);
+            border-radius: 50px;
+            padding: 0.7rem 1.5rem;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+        }
+        
+        .cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-gradient);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+        
+        .cart-btn:hover::before {
+            left: 0;
+        }
+        
+        .cart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.4);
+            border-color: var(--neon-pink);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at center, rgba(0, 245, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .hero-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1920&h=1080&fit=crop') center/cover;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #00f5ff 50%, #ff00ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 50px rgba(0, 245, 255, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(255, 0, 255, 0.8)); }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        
+        .cta-btn {
+            background: var(--neon-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 1.2rem 3.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+        }
+        
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cta-btn:hover::before {
+            left: 100%;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 245, 255, 0.6);
+        }
+        
+        /* 3D Viewer Container */
+        .viewer-container {
+            width: 100%;
+            height: 600px;
+            border-radius: 30px;
+            background: var(--glass-bg);
+            border: 2px solid var(--border-color);
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+        
+        #three-viewer {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .viewer-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+        
+        .control-btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .control-btn:hover {
+            background: var(--neon-gradient);
+            transform: scale(1.2);
+            box-shadow: 0 0 30px var(--neon-blue);
+            color: white;
+        }
+        
+        /* Products Section */
+        .products-section {
+            padding: 120px 0;
+            position: relative;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 245, 255, 0.02) 50%, transparent 100%);
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 4rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: var(--neon-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+        }
+        
+        .product-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(30px);
+            position: relative;
+            height: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--neon-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        
+        .product-card:hover::before {
+            opacity: 0.1;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: 0 40px 100px rgba(0, 245, 255, 0.3);
+            border-color: var(--neon-blue);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 2.5rem;
+        }
+        
+        .product-category {
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        
+        .product-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+        }
+        
+        .buy-btn {
+            background: var(--neon-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            color: white;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .buy-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+        
+        .buy-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .buy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.5);
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        }
+        
+        .about-card {
+            background: var(--glass-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(30px);
+        }
+        
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 30px 80px rgba(0, 245, 255, 0.2);
+        }
+        
+        .about-icon {
+            font-size: 4rem;
+            background: var(--neon-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 120px 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 0, 255, 0.02) 50%, transparent 100%);
+        }
+        
+        .contact-form {
+            background: var(--glass-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            padding: 3rem;
+            backdrop-filter: blur(30px);
+        }
+        
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            color: var(--text-primary);
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+            color: var(--text-primary);
+        }
+        
+        .form-control::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(10, 10, 10, 0.95) 100%);
+            border-top: 2px solid var(--border-color);
+            padding: 5rem 0 2rem;
+            margin-top: 100px;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--neon-gradient);
+        }
+        
+        .footer-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: var(--neon-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .footer-link:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+            transform: translateX(10px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--glass-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+        
+        .social-icon:hover {
+            background: var(--neon-gradient);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.4);
+            border-color: var(--neon-pink);
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            background: var(--dark-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            backdrop-filter: blur(30px);
+        }
+        
+        .modal-header {
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .modal-title {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        .modal-body {
+            color: var(--text-primary);
+        }
+        
+        .confirm-btn {
+            background: var(--neon-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            color: white;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .confirm-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.5);
+        }
+        
+        /* Success Alert */
+        .alert-success {
+            background: linear-gradient(135deg, #00c851 0%, #007e33 100%);
+            border: 2px solid #00c851;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 200, 81, 0.3);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+        
+        .floating {
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .rotate {
+            animation: rotate 20s linear infinite;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .viewer-container {
+                height: 400px;
+            }
+            
+            .navbar-nav .nav-link {
+                margin: 0.5rem 0;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">EliteStore</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('products')">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('about')">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" onclick="showPage('contact')">Contact</a>
+                    </li>
+                </ul>
+                
+                <button class="cart-btn">
+                    <i class="bi bi-bag-heart"></i>
+                    <span class="ms-2">Cart (<span id="cart-count">0</span>)</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg-overlay"></div>
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1500">
+                        <div class="hero-content">
+                            <h1 class="hero-title">ELITE LUXURY</h1>
+                            <p class="hero-subtitle">Experience the pinnacle of premium shopping with cutting-edge technology and unparalleled elegance</p>
+                            <button class="cta-btn" onclick="showPage('products')">
+                                Explore Universe
+                                <i class="bi bi-rocket-takeoff ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1500">
+                        <div class="viewer-container floating">
+                            <div id="three-viewer"></div>
+                            <div class="viewer-controls">
+                                <div class="control-btn" onclick="rotateProduct('left')">
+                                    <i class="bi bi-arrow-left"></i>
+                                </div>
+                                <div class="control-btn" onclick="rotateProduct('up')">
+                                    <i class="bi bi-arrow-up"></i>
+                                </div>
+                                <div class="control-btn" onclick="rotateProduct('down')">
+                                    <i class="bi bi-arrow-down"></i>
+                                </div>
+                                <div class="control-btn" onclick="rotateProduct('right')">
+                                    <i class="bi bi-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page">
+        <section class="products-section" style="padding-top: 150px;">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">PREMIUM COLLECTION</h2>
+                
+                <div class="row g-5">
+                    <!-- Product 1 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=350&fit=crop&auto=format" alt="Premium Headphones" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">AUDIO ELITE</div>
+                                <h3 class="product-name">Quantum Wireless Pro</h3>
+                                <div class="product-price">$599.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Quantum Wireless Pro', 599.99, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=350&fit=crop&auto=format" alt="Luxury Watch" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">TIME MASTER</div>
+                                <h3 class="product-name">Infinity Chronograph</h3>
+                                <div class="product-price">$1,299.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Infinity Chronograph', 1299.99, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da?w=500&h=350&fit=crop&auto=format" alt="Designer Sunglasses" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">VISION TECH</div>
+                                <h3 class="product-name">Cyber Optics Elite</h3>
+                                <div class="product-price">$399.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Cyber Optics Elite', 399.99, 'https://images.unsplash.com/photo-1588508065123-287b28e013da?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=350&fit=crop&auto=format" alt="Premium Sneakers" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">FUTURE STEP</div>
+                                <h3 class="product-name">Quantum Runners X1</h3>
+                                <div class="product-price">$299.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Quantum Runners X1', 299.99, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 5 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=350&fit=crop&auto=format" alt="Leather Bag" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">LUXURY CARRY</div>
+                                <h3 class="product-name">Elite Leather Cosmos</h3>
+                                <div class="product-price">$799.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Elite Leather Cosmos', 799.99, 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 6 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=350&fit=crop&auto=format" alt="Wireless Speaker" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">SOUND WAVE</div>
+                                <h3 class="product-name">Sonic Dimension Pro</h3>
+                                <div class="product-price">$449.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Sonic Dimension Pro', 449.99, 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 7 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="700">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=350&fit=crop&auto=format" alt="Gaming Setup" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">GAMING ELITE</div>
+                                <h3 class="product-name">Cyber Gaming Station</h3>
+                                <div class="product-price">$2,499.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Cyber Gaming Station', 2499.99, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 8 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="800">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&h=350&fit=crop&auto=format" alt="Luxury Phone" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">TECH LUXURY</div>
+                                <h3 class="product-name">Quantum Phone Elite</h3>
+                                <div class="product-price">$1,899.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Quantum Phone Elite', 1899.99, 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 9 -->
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="900">
+                        <div class="product-card">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=500&h=350&fit=crop&auto=format" alt="Luxury Camera" class="product-image">
+                            <div class="product-info">
+                                <div class="product-category">VISION PRO</div>
+                                <h3 class="product-name">Infinity Lens Master</h3>
+                                <div class="product-price">$3,299.99</div>
+                                <button class="buy-btn" onclick="openPurchaseModal('Infinity Lens Master', 3299.99, 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=500&h=350&fit=crop&auto=format')">
+                                    <i class="bi bi-lightning-charge me-2"></i>Add to Universe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="about-section" style="padding-top: 150px;">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">ABOUT ELITESTORE</h2>
+                
+                <div class="row g-5 mb-5">
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="bi bi-rocket-takeoff"></i>
+                            </div>
+                            <h4>Innovation First</h4>
+                            <p>We pioneer the future of luxury e-commerce with cutting-edge technology and revolutionary design principles.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="bi bi-gem"></i>
+                            </div>
+                            <h4>Premium Quality</h4>
+                            <p>Every product in our collection represents the pinnacle of craftsmanship and luxury standards.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="bi bi-stars"></i>
+                            </div>
+                            <h4>Elite Experience</h4>
+                            <p>We deliver an unparalleled shopping experience that transcends traditional e-commerce boundaries.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row align-items-center">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=600&h=400&fit=crop&auto=format" alt="About Us" class="img-fluid rounded-5">
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left">
+                        <h3 class="mb-4" style="color: var(--neon-blue); font-size: 2.5rem; font-weight: 700;">The Future is Now</h3>
+                        <p class="mb-4" style="font-size: 1.2rem; line-height: 1.8;">EliteStore represents a quantum leap in luxury e-commerce, where technology meets elegance in perfect harmony. Our mission is to redefine what premium shopping means in the digital age.</p>
+                        <p style="font-size: 1.1rem; line-height: 1.7; color: var(--text-secondary);">From our revolutionary 3D product visualization to our AI-powered personalization engine, every aspect of EliteStore is designed to exceed expectations and deliver experiences that inspire awe.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="contact-section" style="padding-top: 150px;">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">CONNECT WITH ELITE</h2>
+                
+                <div class="row justify-content-center">
+                    <div class="col-lg-8" data-aos="fade-up" data-aos-delay="200">
+                        <div class="contact-form">
+                            <form id="contactForm">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" placeholder="Your Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" class="form-control" placeholder="Your Email" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <input type="text" class="form-control" placeholder="Subject" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control" rows="6" placeholder="Your Message" required></textarea>
+                                    </div>
+                                    <div class="col-12 text-center">
+                                        <button type="submit" class="cta-btn">
+                                            Send Message
+                                            <i class="bi bi-send ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row g-4 mt-5">
+                    <div class="col-lg-4 text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <h5>Elite Headquarters</h5>
+                            <p>123 Luxury Avenue<br>Elite City, EC 12345</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 text-center" data-aos="fade-up" data-aos-delay="400">
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <h5>Elite Hotline</h5>
+                            <p>+1 (555) ELITE-01<br>24/7 Premium Support</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 text-center" data-aos="fade-up" data-aos-delay="500">
+                        <div class="about-card">
+                            <div class="about-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <h5>Elite Connect</h5>
+                            <p>hello@elitestore.com<br>VIP Support Available</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-5">
+                    <h5 class="footer-title">EliteStore</h5>
+                    <p class="text-secondary mb-4">Redefining luxury through revolutionary technology and uncompromising excellence in every interaction.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <h5 class="footer-title">Elite Shop</h5>
+                    <a href="#" class="footer-link">New Arrivals</a>
+                    <a href="#" class="footer-link">Best Sellers</a>
+                    <a href="#" class="footer-link">Exclusive Deals</a>
+                    <a href="#" class="footer-link">VIP Collection</a>
+                    <a href="#" class="footer-link">Gift Cards</a>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <h5 class="footer-title">Elite Support</h5>
+                    <a href="#" class="footer-link">Contact Elite</a>
+                    <a href="#" class="footer-link">Size Guide</a>
+                    <a href="#" class="footer-link">Shipping Info</a>
+                    <a href="#" class="footer-link">Returns</a>
+                    <a href="#" class="footer-link">VIP Support</a>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <h5 class="footer-title">Elite Company</h5>
+                    <a href="#" class="footer-link">About Elite</a>
+                    <a href="#" class="footer-link">Elite Careers</a>
+                    <a href="#" class="footer-link">Press Center</a>
+                    <a href="#" class="footer-link">Sustainability</a>
+                    <a href="#" class="footer-link">Innovation Lab</a>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <h5 class="footer-title">Elite Legal</h5>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Cookie Policy</a>
+                    <a href="#" class="footer-link">Accessibility</a>
+                    <a href="#" class="footer-link">Elite Rights</a>
+                </div>
+            </div>
+            <hr style="border-color: var(--border-color); margin: 3rem 0 2rem;">
+            <div class="text-center">
+                <p class="text-secondary mb-0">&copy; 2024 EliteStore. All rights reserved. | The Future of Luxury E-commerce</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Purchase Modal -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-lightning-charge me-2" style="color: var(--neon-blue);"></i>
+                        Confirm Elite Purchase
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-5">
+                            <img id="modal-product-image" src="" alt="" class="img-fluid rounded-4">
+                        </div>
+                        <div class="col-md-7">
+                            <h4 id="modal-product-name" class="mb-3"></h4>
+                            <p class="text-secondary mb-2"><i class="bi bi-box me-2"></i>Quantity: 1</p>
+                            <p class="text-secondary mb-3"><i class="bi bi-truck me-2"></i>Free Elite Shipping</p>
+                            <h4 id="modal-product-price" style="color: var(--neon-blue);"></h4>
+                            <hr style="border-color: var(--border-color);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong style="font-size: 1.2rem;">Elite Total:</strong>
+                                <strong id="modal-total-price" style="font-size: 1.5rem; color: var(--neon-blue);"></strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" style="border-radius: 50px; padding: 0.75rem 2rem;">Cancel</button>
+                    <button type="button" class="confirm-btn" onclick="confirmPurchase()">
+                        <i class="bi bi-lightning-charge me-2"></i>Confirm Elite Purchase
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Alert Container -->
+    <div id="alert-container" style="position: fixed; top: 120px; right: 30px; z-index: 9999; max-width: 400px;"></div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Initialize everything when page loads
+        window.addEventListener('load', function() {
+            // Hide loading overlay
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingOverlay').style.display = 'none';
+                }, 500);
+            }, 2000);
+
+            // Initialize AOS
+            AOS.init({
+                duration: 1200,
+                once: true,
+                offset: 100
+            });
+
+            // Initialize particles
+            initParticles();
+            
+            // Initialize 3D viewer
+            init3DViewer();
+        });
+
+        // Particles.js configuration
+        function initParticles() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: ['#00f5ff', '#ff00ff', '#667eea'] },
+                    shape: { type: 'circle' },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: '#00f5ff',
+                        opacity: 0.2,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: 'none',
+                        random: true,
+                        straight: false,
+                        out_mode: 'out',
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: {
+                        onhover: { enable: true, mode: 'repulse' },
+                        onclick: { enable: true, mode: 'push' },
+                        resize: true
+                    }
+                },
+                retina_detect: true
+            });
+        }
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Refresh AOS animations
+            setTimeout(() => {
+                AOS.refresh();
+            }, 100);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Three.js 3D Product Viewer
+        let scene, camera, renderer, cube, torus, sphere;
+
+        function init3DViewer() {
+            const container = document.getElementById('three-viewer');
+            if (!container) return;
+            
+            // Scene
+            scene = new THREE.Scene();
+            
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, container.offsetWidth / container.offsetHeight, 0.1, 1000);
+            camera.position.z = 8;
+            
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            
+            // Create multiple geometric shapes
+            const cubeGeometry = new THREE.BoxGeometry(2, 2, 2);
+            const cubeMaterial = new THREE.MeshPhongMaterial({
+                color: 0x00f5ff,
+                shininess: 100,
+                transparent: true,
+                opacity: 0.8
+            });
+            cube = new THREE.Mesh(cubeGeometry, cubeMaterial);
+            cube.position.x = -3;
+            scene.add(cube);
+            
+            const torusGeometry = new THREE.TorusGeometry(1.5, 0.5, 16, 100);
+            const torusMaterial = new THREE.MeshPhongMaterial({
+                color: 0xff00ff,
+                shininess: 100,
+                transparent: true,
+                opacity: 0.8
+            });
+            torus = new THREE.Mesh(torusGeometry, torusMaterial);
+            torus.position.x = 0;
+            scene.add(torus);
+            
+            const sphereGeometry = new THREE.SphereGeometry(1.5, 32, 32);
+            const sphereMaterial = new THREE.MeshPhongMaterial({
+                color: 0x667eea,
+                shininess: 100,
+                transparent: true,
+                opacity: 0.8
+            });
+            sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+            sphere.position.x = 3;
+            scene.add(sphere);
+            
+            // Add wireframes for premium look
+            [cube, torus, sphere].forEach(mesh => {
+                const edges = new THREE.EdgesGeometry(mesh.geometry);
+                const lineMaterial = new THREE.LineBasicMaterial({ color: 0xffd700 });
+                const wireframe = new THREE.LineSegments(edges, lineMaterial);
+                mesh.add(wireframe);
+            });
+            
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+            scene.add(ambientLight);
+            
+            const directionalLight1 = new THREE.DirectionalLight(0x00f5ff, 0.8);
+            directionalLight1.position.set(1, 1, 1);
+            scene.add(directionalLight1);
+            
+            const directionalLight2 = new THREE.DirectionalLight(0xff00ff, 0.6);
+            directionalLight2.position.set(-1, -1, 1);
+            scene.add(directionalLight2);
+            
+            // Animation loop
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            if (cube && torus && sphere) {
+                // Auto rotation with different speeds
+                cube.rotation.x += 0.01;
+                cube.rotation.y += 0.01;
+                
+                torus.rotation.x += 0.02;
+                torus.rotation.y += 0.01;
+                
+                sphere.rotation.x += 0.005;
+                sphere.rotation.y += 0.02;
+                
+                // Floating animation
+                cube.position.y = Math.sin(Date.now() * 0.001) * 0.5;
+                torus.position.y = Math.cos(Date.now() * 0.0015) * 0.5;
+                sphere.position.y = Math.sin(Date.now() * 0.002) * 0.5;
+            }
+            
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        function rotateProduct(direction) {
+            const speed = 0.3;
+            if (!cube || !torus || !sphere) return;
+            
+            switch(direction) {
+                case 'left':
+                    [cube, torus, sphere].forEach(mesh => mesh.rotation.y -= speed);
+                    break;
+                case 'right':
+                    [cube, torus, sphere].forEach(mesh => mesh.rotation.y += speed);
+                    break;
+                case 'up':
+                    [cube, torus, sphere].forEach(mesh => mesh.rotation.x -= speed);
+                    break;
+                case 'down':
+                    [cube, torus, sphere].forEach(mesh => mesh.rotation.x += speed);
+                    break;
+            }
+        }
+
+        // Purchase Modal Functions
+        let currentProduct = {};
+        let cartCount = 0;
+
+        function openPurchaseModal(name, price, image) {
+            currentProduct = { name, price, image };
+            
+            document.getElementById('modal-product-name').textContent = name;
+            document.getElementById('modal-product-price').textContent = `$${price.toFixed(2)}`;
+            document.getElementById('modal-total-price').textContent = `$${price.toFixed(2)}`;
+            document.getElementById('modal-product-image').src = image;
+            document.getElementById('modal-product-image').alt = name;
+            
+            const modal = new bootstrap.Modal(document.getElementById('purchaseModal'));
+            modal.show();
+        }
+
+        function confirmPurchase() {
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('purchaseModal'));
+            modal.hide();
+            
+            // Update cart count
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            
+            // Show success alert
+            showSuccessAlert();
+        }
+
+        function showSuccessAlert() {
+            const alertContainer = document.getElementById('alert-container');
+            const alertId = 'alert-' + Date.now();
+            
+            const alertHTML = `
+                <div id="${alertId}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill me-3" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <strong>Elite Success!</strong><br>
+                            <small>${currentProduct.name} added to your elite collection.</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            alertContainer.insertAdjacentHTML('beforeend', alertHTML);
+            
+            // Auto remove after 6 seconds
+            setTimeout(() => {
+                const alert = document.getElementById(alertId);
+                if (alert) {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }
+            }, 6000);
+        }
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const alertContainer = document.getElementById('alert-container');
+            const alertId = 'contact-alert-' + Date.now();
+            
+            const alertHTML = `
+                <div id="${alertId}" class="alert alert-success alert-dismissible fade show" role="alert">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-send-check-fill me-3" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <strong>Message Sent!</strong><br>
+                            <small>Our elite team will contact you within 24 hours.</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            alertContainer.insertAdjacentHTML('beforeend', alertHTML);
+            
+            // Reset form
+            this.reset();
+            
+            // Auto remove alert
+            setTimeout(() => {
+                const alert = document.getElementById(alertId);
+                if (alert) {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }
+            }, 6000);
+        });
+
+        // Handle window resize for 3D viewer
+        window.addEventListener('resize', function() {
+            if (camera && renderer) {
+                const container = document.getElementById('three-viewer');
+                if (container) {
+                    camera.aspect = container.offsetWidth / container.offsetHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(container.offsetWidth, container.offsetHeight);
+                }
+            }
+        });
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effects to buttons
+            document.querySelectorAll('.buy-btn, .cta-btn, .confirm-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.classList.add('ripple');
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+
+        // Add CSS for ripple effect
+        const style = document.createElement('style');
+        style.textContent = `
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6);
+                transform: scale(0);
+                animation: ripple-animation 0.6s linear;
+                pointer-events: none;
+            }
+            
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987cf5bf36d28ae2',t:'MTc1OTMzMjE5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
